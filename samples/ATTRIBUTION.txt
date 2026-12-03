@@ -1,0 +1,5 @@
+Sample image: multi_category_waste.jpg
+Source: GARBAGE CLASSIFICATION 3, version 1, by Material Identification on Roboflow Universe.
+License: CC BY 4.0. Source: https://universe.roboflow.com/material-identification/garbage-classification-3
+Paired validation annotation: data/waste/labels/val/glass302_jpg.rf.0e569823b8bf0ef010fc6bf35669581d.txt
+Ground-truth classes: Plastic, Metal, Glass.

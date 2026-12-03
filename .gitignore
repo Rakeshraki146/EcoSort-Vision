@@ -1,0 +1,21 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+
+# Dataset and training outputs
+data/
+runs/
+
+# macOS and OS artifacts
+__MACOSX/
+.DS_Store
+._*
+Thumbs.db

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <meta name="theme-color" content="#f4f5f1"><title>EcoSort Vision — Waste Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="EcoSort Vision home"><span class="brand-mark">E</span><span>EcoSort <span class="brand-light">Vision</span></span></a><div class="top-right"><span class="status-dot"></span><span id="model-status">Checking model</span><a class="docs-link" href="/docs" target="_blank">API docs ↗</a></div></header>
+  <main>
+    <section class="intro"><div class="eyebrow"><span class="eyebrow-line"></span>SMART SORTING, MADE SIMPLE</div><h1>See waste<br><em>in a new light.</em></h1><p class="lede">Upload a photo and let the detector identify individual waste items, one by one.</p><div class="class-chips"><span>Plastic</span><span>Metal</span><span>Glass</span><span>Paper</span><span>Cardboard</span><span>Biodegradable</span></div></section>
+    <section class="workspace" aria-label="Waste image detector">
+      <div class="panel upload-panel"><div class="section-heading"><div><span class="step">01</span><h2>Your image</h2></div><span class="micro">JPG · PNG · WEBP</span></div>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop an image"><input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></div><p class="drop-title">Drop your image here</p><p class="drop-sub">or <button id="browse" class="text-button">browse files</button> to choose one</p><span class="file-limit">Up to <span id="limit-label">12</span> MB · Max 25 megapixels</span></div>
+        <div id="file-info" class="file-info hidden"><div class="file-thumb" id="file-thumb"></div><div class="file-meta"><strong id="file-name"></strong><span id="file-details"></span></div><button id="remove-file" class="icon-button" aria-label="Remove image">×</button></div>
+        <div class="controls"><label for="threshold">Confidence threshold <output id="threshold-value">35%</output></label><input id="threshold" type="range" min="10" max="90" step="5" value="35"><div class="range-hints"><span>More detections</span><span>Higher certainty</span></div></div>
+        <div class="actions"><button id="detect" class="primary-button" disabled><span class="button-spark">✳</span> Detect items <span class="arrow">→</span></button><button id="clear" class="secondary-button" disabled>Clear</button></div><p class="privacy-note"><span>◇</span> Your image is processed temporarily and not stored.</p>
+      </div>
+      <div class="panel result-panel"><div class="section-heading"><div><span class="step">02</span><h2>Detection results</h2></div><span id="result-badge" class="result-badge">AWAITING IMAGE</span></div>
+        <div id="result-empty" class="result-empty"><div class="empty-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-center">✳</div><span class="art-leaf leaf-a">⌁</span><span class="art-leaf leaf-b">⌁</span></div><h3>Nothing to see yet</h3><p>Your annotated image and item-by-item results will appear here.</p></div>
+        <div id="loading" class="loading hidden"><div class="loader"></div><strong>Looking closely…</strong><span>Finding and classifying each item</span></div>
+        <div id="error-state" class="error-state hidden"><span class="error-mark">!</span><h3 id="error-title">Something went wrong</h3><p id="error-message"></p></div>
+        <div id="results" class="results hidden"><div class="result-image-wrap"><img id="result-image" alt="Annotated waste detections"><span id="dimension-label" class="dimension-label"></span></div><div class="summary-row"><div><strong id="total-count">0</strong><span>items detected</span></div><div id="count-chips" class="count-chips"></div></div><div class="items-heading"><h3>Detected items</h3><span id="threshold-note"></span></div><div id="detection-list" class="detection-list"></div><div id="no-detections" class="no-detections hidden"><span>↗</span><div><strong>No items confidently detected</strong><p>Try a lower threshold or a clearer photo.</p></div></div></div>
+      </div>
+    </section>
+    <footer><span>ECOSORT VISION · OBJECT DETECTION</span><span>Built for a more thoughtful sort.</span></footer>
+  </main><script src="/static/app.js"></script>
+</body></html>

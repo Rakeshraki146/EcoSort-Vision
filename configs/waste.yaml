@@ -1,0 +1,14 @@
+# Public GARBAGE CLASSIFICATION 3 v1 mapped to this project's class order.
+# Source class 0 (BIODEGRADABLE) is kept as Biodegradable, not relabeled Trash.
+# Labels use YOLO normalized xywh format.
+path: ../data/waste
+train: images/train
+val: images/val
+
+names:
+  0: Plastic
+  1: Metal
+  2: Glass
+  3: Paper
+  4: Cardboard
+  5: Biodegradable
